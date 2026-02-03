@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine, Olii? 💖</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Sacramento&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top left, #1a1a1a, #0d0d0d);
+      font-family: 'Roboto', sans-serif;
+      color: #fff;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.7);
+      padding: 40px 50px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 0 50px rgba(255, 0, 128, 0.5);
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 2;
+      max-width: 400px;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    h1 {
+      font-family: 'Sacramento', cursive;
+      font-size: 3em;
+      color: #ff69b4;
+      margin-bottom: 10px;
+      animation: bounce 2s infinite;
+    }
+
+    h2 {
+      font-size: 1.3em;
+      margin-bottom: 30px;
+      color: #ffb6c1;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.3s ease;
+    }
+
+    #yes {
+      background-color: #ff69b4;
+      color: white;
+    }
+
+    #no {
+      background-color: #555;
+      color: white;
+      position: relative;
+    }
+
+    #no:hover {
+      background-color: #333;
+    }
+
+    /* Heart animation */
+    .heart {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background: url('https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif') no-repeat center;
+      background-size: cover;
+      animation: floatUp linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.5); opacity:0.8; }
+      100% { transform: translateY(-700px) scale(1); opacity:0; }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Thank You overlay */
+    .thankOverlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10,10,10,0.95);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #ff69b4;
+      font-family: 'Sacramento', cursive;
+      font-size: 3em;
+      text-align: center;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1s ease;
+    }
+
+    .thankOverlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .thankOverlay img {
+      width: 200px;
+      margin: 20px 0;
+      border-radius: 20px;
+      animation: hugBounce 1s infinite;
+    }
+
+    @keyframes hugBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .poem {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1.2em;
+      color: #ffb6c1;
+      margin-top: 20px;
+      line-height: 1.5em;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>Olii 💖</h1>
+    <h2>Please, I’m sad… say Yes! 😢</h2>
+    <button id="yes" onclick="yesClick()">Yes 💕</button>
+    <button id="no" onmouseover="moveNo()">No 😅</button>
+  </div>
+
+  <div class="thankOverlay" id="thankOverlay">
+    <div>Thank You ❤️<br>Love You 💕</div>
+    <img src="https://media.giphy.com/media/5xaOcLTy8xT0T8/giphy.gif" alt="Hugging GIF">
+    <div class="poem">
+      Roses are red,<br>
+      Violets are blue,<br>
+      My heart beats fast,<br>
+      Just for you 💖
+    </div>
+  </div>
+
+  <script>
+    // Yes button action
+    function yesClick() {
+      document.getElementById('thankOverlay').classList.add('show');
+    }
+
+    // No button moves randomly
+    function moveNo() {
+      const noBtn = document.getElementById("no");
+      const x = Math.random() * 300 - 150;
+      const y = Math.random() * 100 - 50;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    // Generate floating hearts
+    function createHearts() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.animationDuration = 3 + Math.random() * 3 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHearts, 400);
+
+  </script>
+
+</body>
+</html>
